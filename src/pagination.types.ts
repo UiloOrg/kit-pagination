@@ -1,0 +1,59 @@
+/** 分页属性。
+ * @en Pagination props. */
+export interface Props {
+  /** 数据总数。
+   * @en Total number of items. */
+  total: number;
+  /**
+   * 每页条数。
+   * @default 10
+   * @en Items per page.
+   */
+  pageSize?: number;
+  /** 当前页码，从 1 开始。
+   * @en Current page, starting at 1. */
+  modelValue?: number;
+  /**
+   * 当前页两侧显示的页码数量。
+   * @default 1
+   * @en Page buttons shown on each side of the current page.
+   */
+  siblingCount?: number;
+  /** 是否禁用。
+   * @default false
+   * @en Whether pagination is disabled. */
+  disabled?: boolean;
+  /** 导航区域的无障碍名称。
+   * @en Accessible name for the navigation landmark. */
+  label?: string;
+  /** 上一页按钮的无障碍名称。
+   * @default 'Previous page'
+   * @en Accessible name for the previous button. */
+  prevLabel?: string;
+  /** 下一页按钮的无障碍名称。
+   * @default 'Next page'
+   * @en Accessible name for the next button. */
+  nextLabel?: string;
+}
+
+/** 分页事件。
+ * @en Pagination events. */
+export interface Emits {
+  /** 页码变化。
+   * @en Emitted when the page changes. */
+  'update:modelValue': [page: number];
+  /** 页码变化。
+   * @en Emitted when the page changes. */
+  change: [page: number];
+}
+
+/** 分页插槽。
+ * @en Pagination slots. */
+export interface Slots {
+  /** 上一页按钮内容。
+   * @en Previous button content. */
+  prev: () => unknown;
+  /** 下一页按钮内容。
+   * @en Next button content. */
+  next: () => unknown;
+}

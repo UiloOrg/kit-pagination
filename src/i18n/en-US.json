@@ -1,0 +1,17 @@
+{
+  "meta.title": "Pagination",
+  "meta.description": "Page navigation with total count, page size, controlled page, ellipsis and disabled state.",
+  "props.total": "Total number of items.",
+  "props.pageSize": "Items per page.",
+  "props.modelValue": "Current page, starting at 1.",
+  "props.siblingCount": "Page buttons shown on each side of the current page.",
+  "props.disabled": "Whether pagination is disabled.",
+  "props.label": "Accessible name for the navigation landmark.",
+  "props.prevLabel": "Accessible name for the previous button.",
+  "props.nextLabel": "Accessible name for the next button.",
+  "events.update:modelValue": "Emitted when the page changes.",
+  "events.change": "Emitted when the page changes.",
+  "slots.prev": "Previous button content.",
+  "slots.next": "Next button content.",
+  "examples.BasicDemo": "Basic usage"
+}
