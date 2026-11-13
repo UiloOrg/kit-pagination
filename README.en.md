@@ -46,30 +46,30 @@ const page = ref(4);
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `total` | `number` | `—` | Total number of items. |
-| `pageSize?` | `number` | `10` | Items per page. |
-| `modelValue?` | `number` | `—` | Current page, starting at 1. |
-| `siblingCount?` | `number` | `1` | Page buttons shown on each side of the current page. |
-| `disabled?` | `boolean` | `false` | Whether pagination is disabled. |
-| `label?` | `string` | `—` | Accessible name for the navigation landmark. |
-| `prevLabel?` | `string` | `'Previous page'` | Accessible name for the previous button. |
-| `nextLabel?` | `string` | `'Next page'` | Accessible name for the next button. |
+| Prop            | Type      | Default           | Description                                          |
+| --------------- | --------- | ----------------- | ---------------------------------------------------- |
+| `total`         | `number`  | `—`               | Total number of items.                               |
+| `pageSize?`     | `number`  | `10`              | Items per page.                                      |
+| `modelValue?`   | `number`  | `—`               | Current page, starting at 1.                         |
+| `siblingCount?` | `number`  | `1`               | Page buttons shown on each side of the current page. |
+| `disabled?`     | `boolean` | `false`           | Whether pagination is disabled.                      |
+| `label?`        | `string`  | `—`               | Accessible name for the navigation landmark.         |
+| `prevLabel?`    | `string`  | `'Previous page'` | Accessible name for the previous button.             |
+| `nextLabel?`    | `string`  | `'Next page'`     | Accessible name for the next button.                 |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
+| Event               | Payload          | Description                    |
+| ------------------- | ---------------- | ------------------------------ |
 | `update:modelValue` | `[page: number]` | Emitted when the page changes. |
-| `change` | `[page: number]` | Emitted when the page changes. |
+| `change`            | `[page: number]` | Emitted when the page changes. |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
+| Slot   | Description              |
+| ------ | ------------------------ |
 | `prev` | Previous button content. |
-| `next` | Next button content. |
+| `next` | Next button content.     |
 
 ## Examples
 

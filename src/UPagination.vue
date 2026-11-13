@@ -116,7 +116,7 @@ const go = (page: number): void => {
   cursor: pointer;
 }
 
-.u-pagination__button:hover:not(:disabled):not(.is-active) {
+.u-pagination__button:hover:not(:disabled, .is-active) {
   border-color: var(--uilo-color-border-strong);
   color: var(--uilo-color-text-primary);
 }
@@ -140,7 +140,7 @@ const go = (page: number): void => {
 
 .u-pagination__arrow {
   font-size: var(--uilo-font-size-16);
-  line-height: 1;
+  line-height: var(--uilo-line-height-none);
 }
 
 .u-pagination__ellipsis {
@@ -148,7 +148,7 @@ const go = (page: number): void => {
   color: var(--uilo-color-text-muted);
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
   .u-pagination__button {
     min-width: 28px;
     padding: 0 var(--uilo-space-1);
