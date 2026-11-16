@@ -53,7 +53,13 @@ const go = (page: number): void => {
 </script>
 
 <template>
-  <nav class="u-pagination" :aria-disabled="disabled || undefined" :aria-label="label || undefined">
+  <nav
+    class="u-pagination"
+    v-bind="{
+      ...(disabled ? { 'aria-disabled': 'true' } : {}),
+      ...(label ? { 'aria-label': label } : {}),
+    }"
+  >
     <button
       type="button"
       class="u-pagination__button u-pagination__arrow"
