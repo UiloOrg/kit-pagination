@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-import { UPagination } from '../src';
+import { UPagination } from '@uilo/kit-pagination';
 
 const page = ref(4);
 </script>

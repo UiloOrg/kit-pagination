@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useUiloLocale } from '@uilo/kit-config';
 import { computed } from 'vue';
 
 import type { Emits, Props, Slots } from './pagination.types';
@@ -8,10 +9,11 @@ const props = withDefaults(defineProps<Props>(), {
   siblingCount: 1,
   disabled: false,
   label: '',
-  prevLabel: 'Previous page',
-  nextLabel: 'Next page',
+  prevLabel: '',
+  nextLabel: '',
 });
 const emit = defineEmits<Emits>();
+const { locale } = useUiloLocale();
 defineSlots<Slots>();
 
 const totalPages = computed(() =>
@@ -55,7 +57,7 @@ const go = (page: number): void => {
     <button
       type="button"
       class="u-pagination__button u-pagination__arrow"
-      :aria-label="prevLabel"
+      :aria-label="prevLabel || locale.pagination.previous"
       :disabled="disabled || current <= 1"
       @click="go(current - 1)"
     >
@@ -82,7 +84,7 @@ const go = (page: number): void => {
     <button
       type="button"
       class="u-pagination__button u-pagination__arrow"
-      :aria-label="nextLabel"
+      :aria-label="nextLabel || locale.pagination.next"
       :disabled="disabled || current >= totalPages"
       @click="go(current + 1)"
     >

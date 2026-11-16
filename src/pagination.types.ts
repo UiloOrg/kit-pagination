@@ -27,12 +27,12 @@ export interface Props {
    * @en Accessible name for the navigation landmark. */
   label?: string;
   /** 上一页按钮的无障碍名称。
-   * @default 'Previous page'
-   * @en Accessible name for the previous button. */
+   * @default 内置“上一页”（随 locale）
+   * @en Accessible name for the previous button; defaults to the current locale label. */
   prevLabel?: string;
   /** 下一页按钮的无障碍名称。
-   * @default 'Next page'
-   * @en Accessible name for the next button. */
+   * @default 内置“下一页”（随 locale）
+   * @en Accessible name for the next button; defaults to the current locale label. */
   nextLabel?: string;
 }
 

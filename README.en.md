@@ -6,17 +6,12 @@ Page navigation with total count, page size, controlled page, ellipsis and disab
 
 - Category：Navigation
 - Since：0.1.0
+- Repository：[UiloOrg/kit-pagination](https://github.com/UiloOrg/kit-pagination)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-pagination
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-pagination/style.css';
 ```
 
 ## Usage
@@ -42,20 +37,24 @@ const page = ref(4);
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop            | Type      | Default           | Description                                          |
-| --------------- | --------- | ----------------- | ---------------------------------------------------- |
-| `total`         | `number`  | `—`               | Total number of items.                               |
-| `pageSize?`     | `number`  | `10`              | Items per page.                                      |
-| `modelValue?`   | `number`  | `—`               | Current page, starting at 1.                         |
-| `siblingCount?` | `number`  | `1`               | Page buttons shown on each side of the current page. |
-| `disabled?`     | `boolean` | `false`           | Whether pagination is disabled.                      |
-| `label?`        | `string`  | `—`               | Accessible name for the navigation landmark.         |
-| `prevLabel?`    | `string`  | `'Previous page'` | Accessible name for the previous button.             |
-| `nextLabel?`    | `string`  | `'Next page'`     | Accessible name for the next button.                 |
+| Prop            | Type      | Default                     | Description                                          |
+| --------------- | --------- | --------------------------- | ---------------------------------------------------- |
+| `total`         | `number`  | `—`                         | Total number of items.                               |
+| `pageSize?`     | `number`  | `10`                        | Items per page.                                      |
+| `modelValue?`   | `number`  | `—`                         | Current page, starting at 1.                         |
+| `siblingCount?` | `number`  | `1`                         | Page buttons shown on each side of the current page. |
+| `disabled?`     | `boolean` | `false`                     | Whether pagination is disabled.                      |
+| `label?`        | `string`  | `—`                         | Accessible name for the navigation landmark.         |
+| `prevLabel?`    | `string`  | `内置“上一页”（随 locale）` | Accessible name for the previous button.             |
+| `nextLabel?`    | `string`  | `内置“下一页”（随 locale）` | Accessible name for the next button.                 |
 
 ### Events
 
@@ -70,7 +69,3 @@ const page = ref(4);
 | ------ | ------------------------ |
 | `prev` | Previous button content. |
 | `next` | Next button content.     |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
