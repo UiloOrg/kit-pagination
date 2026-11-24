@@ -81,5 +81,13 @@
   "publishConfig": {
     "registry": "http://localhost:4873",
     "access": "restricted"
+  },
+  "uilo": {
+    "examplesOrder": [
+      "BasicDemo",
+      "VariantDemo",
+      "ShapeDemo",
+      "SimpleDemo"
+    ]
   }
 }

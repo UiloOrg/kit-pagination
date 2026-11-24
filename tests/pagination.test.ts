@@ -48,4 +48,30 @@ describe('UPagination', () => {
     });
     expect(custom.find('[aria-label="前一页"]').exists()).toBe(true);
   });
+
+  it('支持朴素、实底、描边风格与圆形按钮', () => {
+    const plain = mount(UPagination, { props: { total: 50 } });
+    expect(plain.classes()).toContain('u-pagination--plain');
+    expect(plain.classes()).toContain('u-pagination--rounded');
+
+    const filled = mount(UPagination, { props: { total: 50, variant: 'background' } });
+    expect(filled.classes()).toContain('u-pagination--background');
+
+    const outlined = mount(UPagination, {
+      props: { total: 50, variant: 'outline', shape: 'circle' },
+    });
+    expect(outlined.classes()).toContain('u-pagination--outline');
+    expect(outlined.classes()).toContain('u-pagination--circle');
+  });
+
+  it('简洁模式只渲染页码摘要与前后按钮', async () => {
+    const wrapper = mount(UPagination, {
+      props: { total: 120, pageSize: 10, modelValue: 3, simple: true },
+    });
+    expect(wrapper.find('.u-pagination__summary').text()).toBe('3 / 12');
+    expect(pageButtons(wrapper)).toHaveLength(0);
+    expect(wrapper.findAll('.u-pagination__arrow')).toHaveLength(2);
+    await wrapper.find('[aria-label="下一页"]').trigger('click');
+    expect(wrapper.emitted('change')?.[0]).toEqual([4]);
+  });
 });

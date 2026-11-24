@@ -4,5 +4,6 @@ export const meta = {
   category: 'navigation',
   since: '0.1.0',
   title: '分页',
-  description: '页码导航，支持总数、每页条数、受控页码、省略号与禁用态。',
+  description:
+    '页码导航，支持总数、每页条数、受控页码、省略号、禁用态，以及朴素/实底/描边风格、圆形按钮与简洁模式。',
 } as const;

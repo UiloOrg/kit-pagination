@@ -1,3 +1,11 @@
+/** 分页视觉风格。
+ * @en Pagination visual variant. */
+export type PaginationVariant = 'plain' | 'background' | 'outline';
+
+/** 分页按钮形状。
+ * @en Pagination button shape. */
+export type PaginationShape = 'rounded' | 'circle';
+
 /** 分页属性。
  * @en Pagination props. */
 export interface Props {
@@ -23,6 +31,24 @@ export interface Props {
    * @default false
    * @en Whether pagination is disabled. */
   disabled?: boolean;
+  /**
+   * 视觉风格：朴素、实底背景或描边。
+   * @default 'plain'
+   * @en Visual variant: plain, filled background or outlined.
+   */
+  variant?: PaginationVariant;
+  /**
+   * 按钮形状：圆角或圆形。
+   * @default 'rounded'
+   * @en Button shape: rounded or circular.
+   */
+  shape?: PaginationShape;
+  /**
+   * 简洁模式：仅显示上一页、页码摘要与下一页。
+   * @default false
+   * @en Simple mode: only prev, page summary and next.
+   */
+  simple?: boolean;
   /** 导航区域的无障碍名称。
    * @en Accessible name for the navigation landmark. */
   label?: string;

@@ -1,6 +1,6 @@
 {
   "meta.title": "Pagination",
-  "meta.description": "Page navigation with total count, page size, controlled page, ellipsis and disabled state.",
+  "meta.description": "Page navigation with total count, page size, controlled page, ellipsis, disabled state, plain/filled/outlined variants, circular buttons and a simple mode.",
   "props.total": "Total number of items.",
   "props.pageSize": "Items per page.",
   "props.modelValue": "Current page, starting at 1.",
@@ -13,5 +13,11 @@
   "events.change": "Emitted when the page changes.",
   "slots.prev": "Previous button content.",
   "slots.next": "Next button content.",
-  "examples.BasicDemo": "Basic usage"
+  "examples.BasicDemo": "Basic usage",
+  "props.variant": "Visual variant: plain, filled background or outlined.",
+  "props.shape": "Button shape: rounded or circular.",
+  "props.simple": "Simple mode: only prev, page summary and next.",
+  "examples.VariantDemo": "Visual variants",
+  "examples.ShapeDemo": "Button shapes",
+  "examples.SimpleDemo": "Simple mode"
 }
