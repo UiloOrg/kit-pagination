@@ -349,7 +349,7 @@ const commitJump = (): void => {
 }
 
 .u-pagination__jump-input {
-  width: 56px;
+  width: calc(var(--uilo-space-6) * 2 + var(--uilo-space-2));
   height: var(--uilo-control-height-md);
   padding: 0 var(--uilo-space-2);
   border: 1px solid var(--uilo-color-border-default);
@@ -428,7 +428,7 @@ const commitJump = (): void => {
 
 @media (width <= 480px) {
   .u-pagination__button {
-    min-width: 28px;
+    min-width: calc(var(--uilo-space-6) + var(--uilo-space-1));
     padding: 0 var(--uilo-space-1);
   }
 }

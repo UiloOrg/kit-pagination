@@ -53,9 +53,9 @@ export interface Props {
    */
   pageSizes?: number[];
   /**
-   * 尺寸。
+   * 尺寸档位；未传入时跟随全局配置，未配置回退 md。
    * @default 'md'
-   * @en Size.
+   * @en Size; falls back to the global config, then md.
    */
   size?: PaginationSize;
   /**

@@ -30,7 +30,7 @@
   "props.pageCount": "Total page count, takes precedence over total.",
   "props.pagerCount": "Maximum number of page buttons before collapsing with ellipsis.",
   "props.layout": "Comma separated layout: total, sizes, prev, pager, next, jumper, slot; items after -> align right.",
-  "props.size": "Size.",
+  "props.size": "Size; falls back to the global config, then md.",
   "props.prevText": "Text shown on the previous button instead of the default icon.",
   "props.nextText": "Text shown on the next button instead of the default icon.",
   "events.currentChange": "Page change (Element-style alias).",
