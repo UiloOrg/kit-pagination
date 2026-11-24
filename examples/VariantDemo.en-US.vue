@@ -3,6 +3,7 @@ import { ref } from 'vue';
 
 import { UPagination } from '@uilo/kit-pagination';
 
+const text = ref(3);
 const plain = ref(3);
 const background = ref(3);
 const outline = ref(3);
@@ -10,6 +11,10 @@ const outline = ref(3);
 
 <template>
   <div class="variants">
+    <div class="variants__row">
+      <span class="variants__label">Text</span>
+      <UPagination v-model="text" :total="80" variant="text" />
+    </div>
     <div class="variants__row">
       <span class="variants__label">Plain</span>
       <UPagination v-model="plain" :total="80" variant="plain" />

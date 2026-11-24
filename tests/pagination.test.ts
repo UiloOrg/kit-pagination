@@ -56,7 +56,10 @@ describe('UPagination', () => {
     expect(custom.find('[aria-label="前一页"]').exists()).toBe(true);
   });
 
-  it('支持朴素、实底、描边风格与圆形按钮', () => {
+  it('支持纯数字、朴素、实底、描边风格与圆形按钮', () => {
+    const text = mount(UPagination, { props: { total: 50, variant: 'text' } });
+    expect(text.classes()).toContain('u-pagination--text');
+
     const plain = mount(UPagination, { props: { total: 50 } });
     expect(plain.classes()).toContain('u-pagination--plain');
     expect(plain.classes()).toContain('u-pagination--rounded');

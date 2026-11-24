@@ -1,6 +1,6 @@
 {
   "meta.title": "Pagination",
-  "meta.description": "Page navigation with layout composition, total count, page size selector, pager count, jump-to-page, plain/filled/outlined variants, circular buttons, simple mode and hide-on-single-page.",
+  "meta.description": "Page navigation with layout composition, total count, page size selector, pager count, jump-to-page, plain/text/filled/outlined variants, circular buttons, simple mode and hide-on-single-page.",
   "props.total": "Total number of items; use either this or pageCount.",
   "props.pageSize": "Items per page.",
   "props.modelValue": "Current page, starting at 1.",
@@ -14,7 +14,7 @@
   "slots.prev": "Previous button content.",
   "slots.next": "Next button content.",
   "examples.BasicDemo": "Basic usage",
-  "props.variant": "Visual variant: plain, filled background or outlined.",
+  "props.variant": "Visual variant: plain, text-only, filled background or outlined.",
   "props.shape": "Button shape: rounded or circular.",
   "props.simple": "Simple mode: only prev, page summary and next.",
   "examples.VariantDemo": "Visual variants",

@@ -1,6 +1,6 @@
 /** 分页视觉风格。
  * @en Pagination visual variant. */
-export type PaginationVariant = 'plain' | 'background' | 'outline';
+export type PaginationVariant = 'plain' | 'text' | 'background' | 'outline';
 
 /** 分页按钮形状。
  * @en Pagination button shape. */
@@ -59,9 +59,9 @@ export interface Props {
    */
   size?: PaginationSize;
   /**
-   * 视觉风格：朴素、实底背景或描边。
+   * 视觉风格：朴素、纯数字、实底背景或描边。
    * @default 'plain'
-   * @en Visual variant: plain, filled background or outlined.
+   * @en Visual variant: plain, text-only, filled background or outlined.
    */
   variant?: PaginationVariant;
   /**

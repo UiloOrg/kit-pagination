@@ -378,6 +378,23 @@ const commitJump = (): void => {
   height: var(--uilo-control-height-sm);
 }
 
+.u-pagination--text .u-pagination__button {
+  border-color: transparent;
+  background: transparent;
+}
+
+.u-pagination--text .u-pagination__button:hover:where(:not(:disabled, .is-active)) {
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-primary);
+}
+
+.u-pagination--text .u-pagination__button.is-active {
+  border-color: transparent;
+  background: transparent;
+  color: var(--uilo-color-action-primary);
+  font-weight: var(--uilo-font-weight-semibold);
+}
+
 .u-pagination--background .u-pagination__button {
   border-color: transparent;
   background: var(--uilo-color-bg-subtle);
