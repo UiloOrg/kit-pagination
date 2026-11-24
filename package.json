@@ -85,9 +85,15 @@
   "uilo": {
     "examplesOrder": [
       "BasicDemo",
+      "PagerCountDemo",
       "VariantDemo",
       "ShapeDemo",
-      "SimpleDemo"
+      "SmallDemo",
+      "SimpleDemo",
+      "JumperDemo",
+      "AlignDemo",
+      "FeaturesDemo",
+      "SinglePageDemo"
     ]
   }
 }

@@ -1,64 +1,147 @@
 <script setup lang="ts">
 import { useUiloLocale } from '@uilo/kit-config';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 
 import type { Emits, Props, Slots } from './pagination.types';
 
 const props = withDefaults(defineProps<Props>(), {
+  total: 0,
   pageSize: 10,
-  siblingCount: 1,
-  disabled: false,
-  label: '',
-  prevLabel: '',
-  nextLabel: '',
+  pagerCount: 7,
+  layout: 'prev, pager, next',
+  pageSizes: () => [10, 20, 50],
+  size: 'md',
   variant: 'plain',
   shape: 'rounded',
   simple: false,
+  disabled: false,
+  hideOnSinglePage: false,
+  prevText: '',
+  nextText: '',
+  label: '',
+  prevLabel: '',
+  nextLabel: '',
 });
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
 defineSlots<Slots>();
 
-const totalPages = computed(() =>
-  Math.max(1, Math.ceil(props.total / Math.max(1, props.pageSize))),
-);
+const totalPages = computed(() => {
+  if (props.pageCount !== undefined) return Math.max(1, props.pageCount);
+  return Math.max(1, Math.ceil(props.total / Math.max(1, props.pageSize)));
+});
 const current = computed(() => Math.min(Math.max(1, props.modelValue ?? 1), totalPages.value));
 
-type PageToken = number | 'start-ellipsis' | 'end-ellipsis';
+const START_ELLIPSIS = 'start-ellipsis';
+const END_ELLIPSIS = 'end-ellipsis';
 
-const pages = computed<PageToken[]>(() => {
+type PageToken = number | typeof START_ELLIPSIS | typeof END_ELLIPSIS;
+
+const siblingPages = computed<PageToken[]>(() => {
   const count = totalPages.value;
   if (count <= 7) return Array.from({ length: count }, (_, index) => index + 1);
 
-  const sibling = Math.max(0, props.siblingCount);
+  const sibling = Math.max(0, props.siblingCount ?? 1);
   const start = Math.max(2, current.value - sibling);
   const end = Math.min(count - 1, current.value + sibling);
   const tokens: PageToken[] = [1];
 
-  if (start > 2) tokens.push('start-ellipsis');
+  if (start > 2) tokens.push(START_ELLIPSIS);
   else for (let page = 2; page < start; page += 1) tokens.push(page);
 
   for (let page = start; page <= end; page += 1) tokens.push(page);
 
-  if (end < count - 1) tokens.push('end-ellipsis');
+  if (end < count - 1) tokens.push(END_ELLIPSIS);
   else for (let page = end + 1; page < count; page += 1) tokens.push(page);
 
   tokens.push(count);
   return tokens;
 });
 
+const collapsedPages = computed<PageToken[]>(() => {
+  const count = totalPages.value;
+  const pagerCount = Math.max(
+    5,
+    props.pagerCount % 2 === 0 ? props.pagerCount + 1 : props.pagerCount,
+  );
+  if (count <= pagerCount) return Array.from({ length: count }, (_, index) => index + 1);
+
+  const page = current.value;
+  if (page <= pagerCount - 2) {
+    const head = Array.from({ length: pagerCount - 2 }, (_, index) => index + 1);
+    return [...head, END_ELLIPSIS, count];
+  }
+  if (page >= count - pagerCount + 3) {
+    const start = count - pagerCount + 3;
+    const tail = Array.from({ length: pagerCount - 2 }, (_, index) => start + index);
+    return [1, START_ELLIPSIS, ...tail];
+  }
+  const offset = Math.floor(pagerCount / 2) - 1;
+  const start = page - offset;
+  const middle = Array.from({ length: pagerCount - 2 }, (_, index) => start + index);
+  return [1, START_ELLIPSIS, ...middle, END_ELLIPSIS, count];
+});
+
+const pages = computed(() =>
+  props.siblingCount !== undefined ? siblingPages.value : collapsedPages.value,
+);
+
+const layoutItems = computed(() =>
+  props.layout
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean),
+);
+
+const format = (template: string, values: Record<string, string | number>): string =>
+  Object.entries(values).reduce(
+    (text, [key, value]) => text.replace(`{${key}}`, String(value)),
+    template,
+  );
+
+const totalText = computed(() => format(locale.value.pagination.total, { total: props.total }));
+const sizeText = (size: number): string => format(locale.value.pagination.itemsPerPage, { size });
+
 const go = (page: number): void => {
   if (props.disabled || page === current.value) return;
   const next = Math.min(Math.max(1, page), totalPages.value);
   emit('update:modelValue', next);
   emit('change', next);
+  emit('currentChange', next);
+};
+
+const onSizeChange = (event: Event): void => {
+  const size = Number((event.target as HTMLSelectElement).value);
+  if (!Number.isFinite(size) || size <= 0) return;
+  emit('update:pageSize', size);
+  emit('sizeChange', size);
+};
+
+const jumpValue = ref(String(current.value));
+watch(current, (value) => {
+  jumpValue.value = String(value);
+});
+
+const commitJump = (): void => {
+  const parsed = Number.parseInt(jumpValue.value, 10);
+  const next = Number.isNaN(parsed)
+    ? current.value
+    : Math.min(Math.max(1, parsed), totalPages.value);
+  jumpValue.value = String(next);
+  go(next);
 };
 </script>
 
 <template>
   <nav
+    v-if="!(hideOnSinglePage && totalPages <= 1)"
     class="u-pagination"
-    :class="[`u-pagination--${variant}`, `u-pagination--${shape}`, { 'is-simple': simple }]"
+    :class="[
+      `u-pagination--${variant}`,
+      `u-pagination--${shape}`,
+      `u-pagination--${size}`,
+      { 'is-simple': simple },
+    ]"
     v-bind="{
       ...(disabled ? { 'aria-disabled': 'true' } : {}),
       ...(label ? { 'aria-label': label } : {}),
@@ -72,7 +155,7 @@ const go = (page: number): void => {
         :disabled="disabled || current <= 1"
         @click="go(current - 1)"
       >
-        <slot name="prev">‹</slot>
+        <slot name="prev">{{ prevText || '‹' }}</slot>
       </button>
       <span class="u-pagination__summary">{{ current }} / {{ totalPages }}</span>
       <button
@@ -82,47 +165,94 @@ const go = (page: number): void => {
         :disabled="disabled || current >= totalPages"
         @click="go(current + 1)"
       >
-        <slot name="next">›</slot>
+        <slot name="next">{{ nextText || '›' }}</slot>
       </button>
     </template>
 
     <template v-else>
-      <button
-        type="button"
-        class="u-pagination__button u-pagination__arrow"
-        :aria-label="prevLabel || locale.pagination.previous"
-        :disabled="disabled || current <= 1"
-        @click="go(current - 1)"
-      >
-        <slot name="prev">‹</slot>
-      </button>
+      <template v-for="(item, position) in layoutItems" :key="`${item}-${position}`">
+        <span v-if="item === '->'" class="u-pagination__spacer" aria-hidden="true" />
 
-      <template v-for="token in pages" :key="token">
-        <span v-if="typeof token === 'string'" class="u-pagination__ellipsis" aria-hidden="true">
-          …
-        </span>
-        <button
-          v-else
-          type="button"
-          class="u-pagination__button"
-          :class="{ 'is-active': token === current }"
-          :aria-current="token === current ? 'page' : undefined"
+        <span v-else-if="item === 'total'" class="u-pagination__total">{{ totalText }}</span>
+
+        <select
+          v-else-if="item === 'sizes'"
+          class="u-pagination__sizes"
+          :value="pageSize"
           :disabled="disabled"
-          @click="go(token)"
+          @change="onSizeChange"
         >
-          {{ token }}
-        </button>
-      </template>
+          <option v-for="sizeOption in pageSizes" :key="sizeOption" :value="sizeOption">
+            {{ sizeText(sizeOption) }}
+          </option>
+        </select>
 
-      <button
-        type="button"
-        class="u-pagination__button u-pagination__arrow"
-        :aria-label="nextLabel || locale.pagination.next"
-        :disabled="disabled || current >= totalPages"
-        @click="go(current + 1)"
-      >
-        <slot name="next">›</slot>
-      </button>
+        <button
+          v-else-if="item === 'prev'"
+          type="button"
+          class="u-pagination__button u-pagination__arrow"
+          :aria-label="prevLabel || locale.pagination.previous"
+          :disabled="disabled || current <= 1"
+          @click="go(current - 1)"
+        >
+          <slot name="prev">{{ prevText || '‹' }}</slot>
+        </button>
+
+        <template v-else-if="item === 'pager'">
+          <template v-for="token in pages" :key="token">
+            <span
+              v-if="typeof token === 'string'"
+              class="u-pagination__ellipsis"
+              aria-hidden="true"
+            >
+              …
+            </span>
+            <button
+              v-else
+              type="button"
+              class="u-pagination__button"
+              :class="{ 'is-active': token === current }"
+              :aria-current="token === current ? 'page' : undefined"
+              :disabled="disabled"
+              @click="go(token)"
+            >
+              {{ token }}
+            </button>
+          </template>
+        </template>
+
+        <button
+          v-else-if="item === 'next'"
+          type="button"
+          class="u-pagination__button u-pagination__arrow"
+          :aria-label="nextLabel || locale.pagination.next"
+          :disabled="disabled || current >= totalPages"
+          @click="go(current + 1)"
+        >
+          <slot name="next">{{ nextText || '›' }}</slot>
+        </button>
+
+        <span v-else-if="item === 'jumper'" class="u-pagination__jump">
+          <span class="u-pagination__jump-text">{{ locale.pagination.jumpTo }}</span>
+          <input
+            v-model="jumpValue"
+            class="u-pagination__jump-input"
+            type="number"
+            inputmode="numeric"
+            :min="1"
+            :max="totalPages"
+            :disabled="disabled"
+            :aria-label="locale.pagination.jumpTo"
+            @keydown.enter="commitJump"
+            @blur="commitJump"
+          />
+          <span class="u-pagination__jump-text">{{ locale.pagination.page }}</span>
+        </span>
+
+        <span v-else-if="item === 'slot'" class="u-pagination__slot">
+          <slot />
+        </span>
+      </template>
     </template>
   </nav>
 </template>
@@ -141,8 +271,8 @@ const go = (page: number): void => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--uilo-control-height-sm);
-  height: var(--uilo-control-height-sm);
+  min-width: var(--uilo-control-height-md);
+  height: var(--uilo-control-height-md);
   padding: 0 var(--uilo-space-2);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
@@ -184,6 +314,70 @@ const go = (page: number): void => {
   color: var(--uilo-color-text-muted);
 }
 
+.u-pagination__spacer {
+  flex: 1;
+}
+
+.u-pagination__total {
+  margin-right: var(--uilo-space-1);
+  color: var(--uilo-color-text-secondary);
+}
+
+.u-pagination__sizes {
+  height: var(--uilo-control-height-md);
+  padding: 0 var(--uilo-space-2);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-primary);
+  font: inherit;
+}
+
+.u-pagination__summary {
+  padding: 0 var(--uilo-space-2);
+  color: var(--uilo-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.u-pagination__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-1);
+  margin-left: var(--uilo-space-1);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.u-pagination__jump-input {
+  width: 56px;
+  height: var(--uilo-control-height-md);
+  padding: 0 var(--uilo-space-2);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.u-pagination__jump-input:focus-visible {
+  border-color: var(--uilo-color-action-primary);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: 1px;
+}
+
+.u-pagination--sm {
+  font-size: var(--uilo-font-size-12);
+}
+
+.u-pagination--sm .u-pagination__button,
+.u-pagination--sm .u-pagination__sizes,
+.u-pagination--sm .u-pagination__jump-input {
+  min-width: var(--uilo-control-height-sm);
+  height: var(--uilo-control-height-sm);
+}
+
 .u-pagination--background .u-pagination__button {
   border-color: transparent;
   background: var(--uilo-color-bg-subtle);
@@ -213,12 +407,6 @@ const go = (page: number): void => {
 .u-pagination--circle .u-pagination__button {
   padding: 0;
   border-radius: var(--uilo-radius-full);
-}
-
-.u-pagination__summary {
-  padding: 0 var(--uilo-space-2);
-  color: var(--uilo-color-text-secondary);
-  font-variant-numeric: tabular-nums;
 }
 
 @media (width <= 480px) {

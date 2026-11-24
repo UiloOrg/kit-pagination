@@ -11,7 +11,14 @@ const pageButtons = (wrapper: ReturnType<typeof mount>) =>
 describe('UPagination', () => {
   it('渲染页码并在点击时发出事件', async () => {
     const wrapper = mount(UPagination, { props: { total: 95, pageSize: 10, modelValue: 1 } });
-    expect(pageButtons(wrapper).map((button) => button.text())).toEqual(['1', '2', '10']);
+    expect(pageButtons(wrapper).map((button) => button.text())).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '10',
+    ]);
     expect(wrapper.findAll('.u-pagination__ellipsis')).toHaveLength(1);
     expect(wrapper.find('[aria-current="page"]').text()).toBe('1');
     await pageButtons(wrapper)[1]!.trigger('click');
@@ -22,7 +29,7 @@ describe('UPagination', () => {
   it('页数较多时省略中间页码', () => {
     const wrapper = mount(UPagination, { props: { total: 500, pageSize: 10, modelValue: 10 } });
     const text = pageButtons(wrapper).map((button) => button.text());
-    expect(text).toEqual(['1', '9', '10', '11', '50']);
+    expect(text).toEqual(['1', '8', '9', '10', '11', '12', '50']);
     expect(wrapper.findAll('.u-pagination__ellipsis')).toHaveLength(2);
   });
 
@@ -73,5 +80,52 @@ describe('UPagination', () => {
     expect(wrapper.findAll('.u-pagination__arrow')).toHaveLength(2);
     await wrapper.find('[aria-label="下一页"]').trigger('click');
     expect(wrapper.emitted('change')?.[0]).toEqual([4]);
+  });
+
+  it('支持跳转到指定页并收敛越界值', async () => {
+    const wrapper = mount(UPagination, {
+      props: {
+        total: 200,
+        pageSize: 10,
+        modelValue: 3,
+        layout: 'prev, pager, next, jumper',
+      },
+    });
+    const input = wrapper.find('.u-pagination__jump-input');
+    expect(input.exists()).toBe(true);
+    expect(wrapper.find('.u-pagination__jump-text').text()).toBe('跳至');
+
+    await input.setValue('7');
+    await input.trigger('blur');
+    expect(wrapper.emitted('change')?.[0]).toEqual([7]);
+
+    await input.setValue('999');
+    await input.trigger('blur');
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([20]);
+  });
+
+  it('显示总数并可切换每页条数', async () => {
+    const wrapper = mount(UPagination, {
+      props: {
+        total: 400,
+        pageSize: 20,
+        modelValue: 2,
+        layout: 'total, sizes, prev, pager, next',
+        pageSizes: [10, 20, 50],
+      },
+    });
+    expect(wrapper.find('.u-pagination__total').text()).toBe('共 400 条');
+    const select = wrapper.find('.u-pagination__sizes');
+    expect(select.findAll('option')).toHaveLength(3);
+    await select.setValue('50');
+    expect(wrapper.emitted('update:pageSize')?.[0]).toEqual([50]);
+    expect(wrapper.emitted('sizeChange')?.[0]).toEqual([50]);
+  });
+
+  it('单页时可隐藏分页', () => {
+    const wrapper = mount(UPagination, {
+      props: { total: 8, pageSize: 10, hideOnSinglePage: true },
+    });
+    expect(wrapper.find('.u-pagination').exists()).toBe(false);
   });
 });

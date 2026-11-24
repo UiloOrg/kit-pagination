@@ -1,5 +1,11 @@
 {
   "examples.VariantDemo": "视觉风格",
   "examples.ShapeDemo": "按钮形状",
-  "examples.SimpleDemo": "简洁模式"
+  "examples.SimpleDemo": "简洁模式",
+  "examples.JumperDemo": "跳转到指定页",
+  "examples.FeaturesDemo": "完整布局",
+  "examples.SinglePageDemo": "单页隐藏",
+  "examples.PagerCountDemo": "页码数量",
+  "examples.SmallDemo": "小型分页",
+  "examples.AlignDemo": "右对齐跳转"
 }
