@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { computed, ref, watch } from 'vue';
 
 import type { Emits, Props, Slots } from './pagination.types';
@@ -10,7 +10,6 @@ const props = withDefaults(defineProps<Props>(), {
   pagerCount: 7,
   layout: 'prev, pager, next',
   pageSizes: () => [10, 20, 50],
-  size: 'md',
   variant: 'plain',
   shape: 'rounded',
   simple: false,
@@ -24,6 +23,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
+const resolvedSize = useComponentSize(props, ['sm', 'md']);
 defineSlots<Slots>();
 
 const totalPages = computed(() => {
@@ -139,7 +139,7 @@ const commitJump = (): void => {
     :class="[
       `u-pagination--${variant}`,
       `u-pagination--${shape}`,
-      `u-pagination--${size}`,
+      `u-pagination--${resolvedSize}`,
       { 'is-simple': simple },
     ]"
     v-bind="{

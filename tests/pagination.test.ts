@@ -128,4 +128,12 @@ describe('UPagination', () => {
     });
     expect(wrapper.find('.u-pagination').exists()).toBe(false);
   });
+
+  it('未显式传 size 时跟随全局配置', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      props: { config: { size: 'sm' } },
+      slots: { default: () => h(UPagination, { total: 50 }) },
+    });
+    expect(wrapper.find('.u-pagination').classes()).toContain('u-pagination--sm');
+  });
 });
