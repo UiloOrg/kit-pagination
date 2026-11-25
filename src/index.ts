@@ -5,4 +5,4 @@ export type {
   PaginationVariant,
   Props as PaginationProps,
   Slots as PaginationSlots,
-} from './pagination.types';
+} from './UPagination.vue';

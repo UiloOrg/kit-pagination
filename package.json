@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-pagination",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo base-vue UPagination 组件",
   "type": "module",
   "main": "./dist/index.js",
@@ -94,6 +94,8 @@
       "AlignDemo",
       "FeaturesDemo",
       "SinglePageDemo"
-    ]
+    ],
+    "name": "UPagination",
+    "since": "0.1.0"
   }
 }
