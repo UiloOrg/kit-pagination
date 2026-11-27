@@ -100,10 +100,12 @@ export interface Props {
   label?: string;
   /** 上一页按钮的无障碍名称。
    * @default 内置“上一页”（随 locale）
+   * @defaultEn Built-in "Previous" (locale-aware)
    * @en Accessible name for the previous button; defaults to the current locale label. */
   prevLabel?: string;
   /** 下一页按钮的无障碍名称。
    * @default 内置“下一页”（随 locale）
+   * @defaultEn Built-in "Next" (locale-aware)
    * @en Accessible name for the next button; defaults to the current locale label. */
   nextLabel?: string;
 }

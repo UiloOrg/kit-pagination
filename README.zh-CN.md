@@ -9,6 +9,7 @@
 - 分类：导航
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-pagination](https://github.com/UiloOrg/kit-pagination)
+- 文档：[uilo.dev/zh-CN/components/pagination](https://uilo.dev/zh-CN/components/pagination)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-pagination
 ```
 
 ## 使用
+
+```ts
+import { UPagination } from '@uilo/kit-pagination';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -39,18 +48,273 @@ const page = ref(4);
 </template>
 ```
 
-## 示例
+### 页码数量
 
-- `BasicDemo.vue`：基础用法
-- `PagerCountDemo.vue`：页码数量
-- `VariantDemo.vue`：视觉风格
-- `ShapeDemo.vue`：按钮形状
-- `SmallDemo.vue`：小型分页
-- `SimpleDemo.vue`：简洁模式
-- `JumperDemo.vue`：跳转到指定页
-- `AlignDemo.vue`：右对齐跳转
-- `FeaturesDemo.vue`：完整布局
-- `SinglePageDemo.vue`：单页隐藏
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const page = ref(10);
+</script>
+
+<template>
+  <UPagination v-model="page" :page-count="50" :pager-count="11" />
+</template>
+```
+
+### 视觉风格
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const text = ref(3);
+const plain = ref(3);
+const background = ref(3);
+const outline = ref(3);
+</script>
+
+<template>
+  <div class="variants">
+    <div class="variants__row">
+      <span class="variants__label">纯数字</span>
+      <UPagination v-model="text" :total="80" variant="text" />
+    </div>
+    <div class="variants__row">
+      <span class="variants__label">朴素</span>
+      <UPagination v-model="plain" :total="80" variant="plain" />
+    </div>
+    <div class="variants__row">
+      <span class="variants__label">实底</span>
+      <UPagination v-model="background" :total="80" variant="background" />
+    </div>
+    <div class="variants__row">
+      <span class="variants__label">描边</span>
+      <UPagination v-model="outline" :total="80" variant="outline" />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.variants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-3);
+}
+
+.variants__row {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.variants__label {
+  width: 40px;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### 按钮形状
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const rounded = ref(3);
+const circle = ref(3);
+</script>
+
+<template>
+  <div class="shapes">
+    <div class="shapes__row">
+      <span class="shapes__label">圆角</span>
+      <UPagination v-model="rounded" :total="80" shape="rounded" />
+    </div>
+    <div class="shapes__row">
+      <span class="shapes__label">圆形</span>
+      <UPagination v-model="circle" :total="80" shape="circle" variant="background" />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.shapes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-3);
+}
+
+.shapes__row {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-3);
+}
+
+.shapes__label {
+  width: 40px;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### 小型分页
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const page = ref(3);
+</script>
+
+<template>
+  <div class="small">
+    <UPagination v-model="page" :total="50" size="sm" />
+    <UPagination v-model="page" :total="50" size="sm" variant="background" />
+  </div>
+</template>
+
+<style scoped>
+.small {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--uilo-space-3);
+}
+</style>
+```
+
+### 简洁模式
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const page = ref(4);
+</script>
+
+<template>
+  <div class="simple">
+    <UPagination v-model="page" :total="120" simple />
+    <p class="simple__hint">简洁模式仅显示上一页、页码摘要与下一页。</p>
+  </div>
+</template>
+
+<style scoped>
+.simple {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-2);
+}
+
+.simple__hint {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### 跳转到指定页
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const page = ref(5);
+</script>
+
+<template>
+  <UPagination v-model="page" :total="200" :page-size="10" layout="prev, pager, next, jumper" />
+</template>
+```
+
+### 右对齐跳转
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const page = ref(3);
+</script>
+
+<template>
+  <UPagination v-model="page" :total="200" size="sm" layout="prev, pager, next, ->, jumper" />
+</template>
+```
+
+### 完整布局
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const page = ref(3);
+const pageSize = ref(20);
+</script>
+
+<template>
+  <UPagination
+    v-model="page"
+    v-model:page-size="pageSize"
+    :total="400"
+    :page-sizes="[10, 20, 50]"
+    size="sm"
+    layout="total, sizes, prev, pager, next"
+  />
+</template>
+```
+
+### 单页隐藏
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UPagination } from '@uilo/kit-pagination';
+
+const page = ref(1);
+</script>
+
+<template>
+  <div class="single">
+    <p class="single__hint">数据不足一页时分页自动隐藏。</p>
+    <UPagination v-model="page" :total="8" :page-size="10" hide-on-single-page />
+  </div>
+</template>
+
+<style scoped>
+.single {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-2);
+}
+
+.single__hint {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
 
 ## API
 
