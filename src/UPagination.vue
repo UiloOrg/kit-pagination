@@ -84,6 +84,12 @@ export interface Props {
    */
   disabled?: boolean;
   /**
+   * 整体对齐方式。
+   * @default 'start'
+   * @en Overall alignment.
+   */
+  align?: 'start' | 'center' | 'end';
+  /**
    * 只有一页时是否隐藏分页。
    * @default false
    * @en Whether to hide pagination when there is only one page.
@@ -159,6 +165,7 @@ const props = withDefaults(defineProps<Props>(), {
   shape: 'rounded',
   simple: false,
   disabled: false,
+  align: 'start',
   hideOnSinglePage: false,
   prevText: '',
   nextText: '',
@@ -285,6 +292,7 @@ const commitJump = (): void => {
       `u-pagination--${variant}`,
       `u-pagination--${shape}`,
       `u-pagination--${resolvedSize}`,
+      `u-pagination--align-${align}`,
       { 'is-simple': simple },
     ]"
     v-bind="{
@@ -410,6 +418,14 @@ const commitJump = (): void => {
   gap: var(--uilo-space-1);
   font-family: var(--uilo-font-sans);
   font-size: var(--uilo-font-size-13);
+}
+
+.u-pagination--align-center {
+  justify-content: center;
+}
+
+.u-pagination--align-end {
+  justify-content: flex-end;
 }
 
 .u-pagination__button {

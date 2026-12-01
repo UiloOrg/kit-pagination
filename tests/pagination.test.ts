@@ -125,6 +125,13 @@ describe('UPagination', () => {
     expect(wrapper.emitted('sizeChange')?.[0]).toEqual([50]);
   });
 
+  it('支持整体对齐', () => {
+    const center = mount(UPagination, { props: { total: 50, align: 'center' } });
+    expect(center.classes()).toContain('u-pagination--align-center');
+    const end = mount(UPagination, { props: { total: 50, align: 'end' } });
+    expect(end.classes()).toContain('u-pagination--align-end');
+  });
+
   it('单页时可隐藏分页', () => {
     const wrapper = mount(UPagination, {
       props: { total: 8, pageSize: 10, hideOnSinglePage: true },

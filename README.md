@@ -320,27 +320,28 @@ const page = ref(1);
 
 ### Props
 
-| Prop                | Type                | Default                              | Description                                                                                        |
-| ------------------- | ------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| `total?`            | `number`            | `0`                                  | Total number of items; use either this or pageCount.                                               |
-| `pageCount?`        | `number`            | `—`                                  | Total page count, takes precedence over total.                                                     |
-| `pageSize?`         | `number`            | `10`                                 | Items per page.                                                                                    |
-| `modelValue?`       | `number`            | `—`                                  | Current page, starting at 1.                                                                       |
-| `pagerCount?`       | `number`            | `7`                                  | Maximum number of page buttons before collapsing with ellipsis.                                    |
-| `siblingCount?`     | `number`            | `—`                                  | Page buttons on each side of the current page; overrides pagerCount.                               |
-| `layout?`           | `string`            | `'prev, pager, next'`                | Comma separated layout: total, sizes, prev, pager, next, jumper, slot; items after -> align right. |
-| `pageSizes?`        | `number[]`          | `[10, 20, 50]`                       | Selectable page sizes.                                                                             |
-| `size?`             | `PaginationSize`    | `'md'`                               | Size; falls back to the global config, then md.                                                    |
-| `variant?`          | `PaginationVariant` | `'plain'`                            | Visual variant: plain, text-only, filled background or outlined.                                   |
-| `shape?`            | `PaginationShape`   | `'rounded'`                          | Button shape: rounded or circular.                                                                 |
-| `simple?`           | `boolean`           | `false`                              | Simple mode: only prev, page summary and next.                                                     |
-| `disabled?`         | `boolean`           | `false`                              | Whether pagination is disabled.                                                                    |
-| `hideOnSinglePage?` | `boolean`           | `false`                              | Whether to hide pagination when there is only one page.                                            |
-| `prevText?`         | `string`            | `—`                                  | Text shown on the previous button instead of the default icon.                                     |
-| `nextText?`         | `string`            | `—`                                  | Text shown on the next button instead of the default icon.                                         |
-| `label?`            | `string`            | `—`                                  | Accessible name for the navigation landmark.                                                       |
-| `prevLabel?`        | `string`            | `Built-in "Previous" (locale-aware)` | Accessible name for the previous button.                                                           |
-| `nextLabel?`        | `string`            | `Built-in "Next" (locale-aware)`     | Accessible name for the next button.                                                               |
+| Prop                | Type                           | Default                              | Description                                                                                        |
+| ------------------- | ------------------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `total?`            | `number`                       | `0`                                  | Total number of items; use either this or pageCount.                                               |
+| `pageCount?`        | `number`                       | `—`                                  | Total page count, takes precedence over total.                                                     |
+| `pageSize?`         | `number`                       | `10`                                 | Items per page.                                                                                    |
+| `modelValue?`       | `number`                       | `—`                                  | Current page, starting at 1.                                                                       |
+| `pagerCount?`       | `number`                       | `7`                                  | Maximum number of page buttons before collapsing with ellipsis.                                    |
+| `siblingCount?`     | `number`                       | `—`                                  | Page buttons on each side of the current page; overrides pagerCount.                               |
+| `layout?`           | `string`                       | `'prev, pager, next'`                | Comma separated layout: total, sizes, prev, pager, next, jumper, slot; items after -> align right. |
+| `pageSizes?`        | `number[]`                     | `[10, 20, 50]`                       | Selectable page sizes.                                                                             |
+| `size?`             | `PaginationSize`               | `'md'`                               | Size; falls back to the global config, then md.                                                    |
+| `variant?`          | `PaginationVariant`            | `'plain'`                            | Visual variant: plain, text-only, filled background or outlined.                                   |
+| `shape?`            | `PaginationShape`              | `'rounded'`                          | Button shape: rounded or circular.                                                                 |
+| `simple?`           | `boolean`                      | `false`                              | Simple mode: only prev, page summary and next.                                                     |
+| `disabled?`         | `boolean`                      | `false`                              | Whether pagination is disabled.                                                                    |
+| `align?`            | `'start' \| 'center' \| 'end'` | `'start'`                            | Overall alignment.                                                                                 |
+| `hideOnSinglePage?` | `boolean`                      | `false`                              | Whether to hide pagination when there is only one page.                                            |
+| `prevText?`         | `string`                       | `—`                                  | Text shown on the previous button instead of the default icon.                                     |
+| `nextText?`         | `string`                       | `—`                                  | Text shown on the next button instead of the default icon.                                         |
+| `label?`            | `string`                       | `—`                                  | Accessible name for the navigation landmark.                                                       |
+| `prevLabel?`        | `string`                       | `Built-in "Previous" (locale-aware)` | Accessible name for the previous button.                                                           |
+| `nextLabel?`        | `string`                       | `Built-in "Next" (locale-aware)`     | Accessible name for the next button.                                                               |
 
 ### Events
 
