@@ -8,7 +8,9 @@ const page = ref(2);
 
 <template>
   <div class="gallery-demo">
-    <div class="wide"><UPagination v-model="page" :total="40" :page-size="10" /></div>
+    <div class="wide">
+      <UPagination v-model="page" :total="20" :page-size="10" align="center" />
+    </div>
   </div>
 </template>
 

@@ -355,11 +355,11 @@ const page = ref(1);
 
 ### Slots
 
-| Slot      | Payload | Description                                        |
-| --------- | ------- | -------------------------------------------------- |
-| `prev`    | —       | Previous button content.                           |
-| `next`    | —       | Next button content.                               |
-| `default` | —       | Custom content, shown when layout contains `slot`. |
+| Slot      | Payload | Description                                      |
+| --------- | ------- | ------------------------------------------------ |
+| `prev`    | —       | Previous button content.                         |
+| `next`    | —       | Next button content.                             |
+| `default` | —       | Custom content, shown when layout contains slot. |
 
 ### Type definitions
 
