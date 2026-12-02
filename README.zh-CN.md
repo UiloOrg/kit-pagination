@@ -320,28 +320,28 @@ const page = ref(1);
 
 ### 属性
 
-| 属性                | 类型                           | 默认值                      | 说明                                                                                   |
-| ------------------- | ------------------------------ | --------------------------- | -------------------------------------------------------------------------------------- |
-| `total?`            | `number`                       | `0`                         | 数据总数；与 `pageCount` 二选一。                                                      |
-| `pageCount?`        | `number`                       | `—`                         | 总页数，优先级高于 `total`。                                                           |
-| `pageSize?`         | `number`                       | `10`                        | 每页条数。                                                                             |
-| `modelValue?`       | `number`                       | `—`                         | 当前页码，从 1 开始。                                                                  |
-| `pagerCount?`       | `number`                       | `7`                         | 最大页码按钮数，超过后折叠省略号。                                                     |
-| `siblingCount?`     | `number`                       | `—`                         | 当前页两侧显示的页码数量；传入时覆盖 `pagerCount`。                                    |
-| `layout?`           | `string`                       | `'prev, pager, next'`       | 组件布局，逗号分隔：total、sizes、prev、pager、next、jumper、slot，`->` 之后靠右对齐。 |
-| `pageSizes?`        | `number[]`                     | `[10, 20, 50]`              | 可选的每页条数。                                                                       |
-| `size?`             | `PaginationSize`               | `'md'`                      | 尺寸档位；未传入时跟随全局配置，未配置回退 md。                                        |
-| `variant?`          | `PaginationVariant`            | `'plain'`                   | 视觉风格：朴素、纯数字、实底背景或描边。                                               |
-| `shape?`            | `PaginationShape`              | `'rounded'`                 | 按钮形状：圆角或圆形。                                                                 |
-| `simple?`           | `boolean`                      | `false`                     | 简洁模式：仅显示上一页、页码摘要与下一页。                                             |
-| `disabled?`         | `boolean`                      | `false`                     | 是否禁用。                                                                             |
-| `align?`            | `'start' \| 'center' \| 'end'` | `'start'`                   | 整体对齐方式。                                                                         |
-| `hideOnSinglePage?` | `boolean`                      | `false`                     | 只有一页时是否隐藏分页。                                                               |
-| `prevText?`         | `string`                       | `—`                         | 上一页按钮显示的文字，替代默认图标。                                                   |
-| `nextText?`         | `string`                       | `—`                         | 下一页按钮显示的文字，替代默认图标。                                                   |
-| `label?`            | `string`                       | `—`                         | 导航区域的无障碍名称。                                                                 |
-| `prevLabel?`        | `string`                       | `内置“上一页”（随 locale）` | 上一页按钮的无障碍名称。                                                               |
-| `nextLabel?`        | `string`                       | `内置“下一页”（随 locale）` | 下一页按钮的无障碍名称。                                                               |
+| 属性                | 类型                           | 默认值                | 说明                                                                                   |
+| ------------------- | ------------------------------ | --------------------- | -------------------------------------------------------------------------------------- |
+| `total?`            | `number`                       | `0`                   | 数据总数；与 `pageCount` 二选一。                                                      |
+| `pageCount?`        | `number`                       | `—`                   | 总页数，优先级高于 `total`。                                                           |
+| `pageSize?`         | `number`                       | `10`                  | 每页条数。                                                                             |
+| `modelValue?`       | `number`                       | `—`                   | 当前页码，从 1 开始。                                                                  |
+| `pagerCount?`       | `number`                       | `7`                   | 最大页码按钮数，超过后折叠省略号。                                                     |
+| `siblingCount?`     | `number`                       | `—`                   | 当前页两侧显示的页码数量；传入时覆盖 `pagerCount`。                                    |
+| `layout?`           | `string`                       | `'prev, pager, next'` | 组件布局，逗号分隔：total、sizes、prev、pager、next、jumper、slot，`->` 之后靠右对齐。 |
+| `pageSizes?`        | `number[]`                     | `[10, 20, 50]`        | 可选的每页条数。                                                                       |
+| `size?`             | `PaginationSize`               | `'md'`                | 尺寸档位；未传入时跟随全局配置，未配置回退 md。                                        |
+| `variant?`          | `PaginationVariant`            | `'plain'`             | 视觉风格：朴素、纯数字、实底背景或描边。                                               |
+| `shape?`            | `PaginationShape`              | `'rounded'`           | 按钮形状：圆角或圆形。                                                                 |
+| `simple?`           | `boolean`                      | `false`               | 简洁模式：仅显示上一页、页码摘要与下一页。                                             |
+| `disabled?`         | `boolean`                      | `false`               | 是否禁用。                                                                             |
+| `align?`            | `'start' \| 'center' \| 'end'` | `'start'`             | 整体对齐方式。                                                                         |
+| `hideOnSinglePage?` | `boolean`                      | `false`               | 只有一页时是否隐藏分页。                                                               |
+| `prevText?`         | `string`                       | `''`                  | 上一页按钮显示的文字，替代默认图标。                                                   |
+| `nextText?`         | `string`                       | `''`                  | 下一页按钮显示的文字，替代默认图标。                                                   |
+| `label?`            | `string`                       | `''`                  | 导航区域的无障碍名称。                                                                 |
+| `prevLabel?`        | `string`                       | `''`                  | 上一页按钮的无障碍名称。                                                               |
+| `nextLabel?`        | `string`                       | `''`                  | 下一页按钮的无障碍名称。                                                               |
 
 ### 事件
 

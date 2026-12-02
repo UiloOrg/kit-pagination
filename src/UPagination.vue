@@ -152,10 +152,10 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { computed, ref, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   total: 0,
   pageSize: 10,
   pagerCount: 7,
@@ -174,8 +174,9 @@ const props = withDefaults(defineProps<Props>(), {
   nextLabel: '',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UPagination', rawProps);
 const { locale } = useUiloLocale();
-const resolvedSize = useComponentSize(props, ['sm', 'md']);
+const resolvedSize = useComponentSize(props, ['sm', 'md'], 'UPagination');
 defineSlots<Slots>();
 
 const totalPages = computed(() => {

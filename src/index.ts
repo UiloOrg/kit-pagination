@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UPagination } from './UPagination.vue';
 export type {
   Emits as PaginationEmits,
