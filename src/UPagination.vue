@@ -564,13 +564,13 @@ const commitJump = (): void => {
 
 .u-pagination--background .u-pagination__button:hover:where(:not(:disabled, .is-active)) {
   background: var(--uilo-color-action-subtle);
-  color: var(--uilo-color-action-primary);
+  color: var(--uilo-color-action-subtle-fg);
 }
 
 .u-pagination--background .u-pagination__button.is-active {
   border-color: transparent;
   background: var(--uilo-color-action-primary);
-  color: var(--uilo-color-text-inverse);
+  color: var(--uilo-color-action-primary-fg);
 }
 
 .u-pagination--outline .u-pagination__button {
@@ -580,7 +580,7 @@ const commitJump = (): void => {
 .u-pagination--outline .u-pagination__button.is-active {
   background: var(--uilo-color-action-subtle);
   border-color: var(--uilo-color-action-primary);
-  color: var(--uilo-color-action-primary);
+  color: var(--uilo-color-action-subtle-fg);
 }
 
 .u-pagination--circle .u-pagination__button {
