@@ -153,7 +153,7 @@ export interface Slots {
 
 <script setup lang="ts">
 import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   total: 0,
@@ -211,12 +211,15 @@ const siblingPages = computed<PageToken[]>(() => {
   return tokens;
 });
 
+const compactPager = ref(false);
+onMounted(() => {
+  compactPager.value = window.matchMedia('(pointer: coarse) and (width < 640px)').matches;
+});
+
 const collapsedPages = computed<PageToken[]>(() => {
   const count = totalPages.value;
-  const pagerCount = Math.max(
-    5,
-    props.pagerCount % 2 === 0 ? props.pagerCount + 1 : props.pagerCount,
-  );
+  const requested = compactPager.value ? Math.min(props.pagerCount, 5) : props.pagerCount;
+  const pagerCount = Math.max(5, requested % 2 === 0 ? requested + 1 : requested);
   if (count <= pagerCount) return Array.from({ length: count }, (_, index) => index + 1);
 
   const page = current.value;
@@ -433,8 +436,8 @@ const commitJump = (): void => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: var(--uilo-control-height-md);
-  height: var(--uilo-control-height-md);
+  min-width: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
+  height: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
   padding: 0 var(--uilo-space-2);
   border: 1px solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
@@ -588,10 +591,5 @@ const commitJump = (): void => {
   border-radius: var(--uilo-radius-full);
 }
 
-@media (width <= 480px) {
-  .u-pagination__button {
-    min-width: calc(var(--uilo-space-6) + var(--uilo-space-1));
-    padding: 0 var(--uilo-space-1);
-  }
-}
+/* 移动端不再压缩按钮；触控目标由 --uilo-control-height-touch-min 保证 */
 </style>
