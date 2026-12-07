@@ -439,7 +439,7 @@ const commitJump = (): void => {
   min-width: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
   height: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
   padding: 0 var(--uilo-space-2);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-secondary);
@@ -454,7 +454,7 @@ const commitJump = (): void => {
 
 .u-pagination__button:focus-visible {
   outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: 1px;
+  outline-offset: var(--uilo-pixel-offset);
 }
 
 .u-pagination__button.is-active {
@@ -491,7 +491,7 @@ const commitJump = (): void => {
 .u-pagination__sizes {
   height: var(--uilo-control-height-md);
   padding: 0 var(--uilo-space-2);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
@@ -517,7 +517,7 @@ const commitJump = (): void => {
   width: calc(var(--uilo-space-6) * 2 + var(--uilo-space-2));
   height: var(--uilo-control-height-md);
   padding: 0 var(--uilo-space-2);
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
@@ -529,7 +529,7 @@ const commitJump = (): void => {
 .u-pagination__jump-input:focus-visible {
   border-color: var(--uilo-color-action-primary);
   outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: 1px;
+  outline-offset: var(--uilo-pixel-offset);
 }
 
 .u-pagination--sm {

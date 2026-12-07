@@ -44,7 +44,7 @@ const outline = ref(3);
 }
 
 .variants__label {
-  width: 48px;
+  width: var(--uilo-size-48);
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
 }

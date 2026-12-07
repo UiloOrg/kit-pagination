@@ -34,7 +34,7 @@ const circle = ref(3);
 }
 
 .shapes__label {
-  width: 40px;
+  width: var(--uilo-size-40);
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
 }
