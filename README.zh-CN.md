@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UPagination 分页
 
 [English](https://github.com/UiloOrg/kit-pagination/blob/main/README.md) | 简体中文
@@ -113,7 +120,7 @@ const outline = ref(3);
 }
 
 .variants__label {
-  width: 40px;
+  width: var(--uilo-size-40);
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
 }
@@ -159,7 +166,7 @@ const circle = ref(3);
 }
 
 .shapes__label {
-  width: 40px;
+  width: var(--uilo-size-40);
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
 }

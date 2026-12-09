@@ -152,11 +152,15 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
-import { computed, onMounted, ref, watch } from 'vue';
+import { useComponentSize, useInputMode, useUiloLocale, useComponentProps } from '@uilo/kit-config';
+import { computed, ref, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   total: 0,
+  pageCount: undefined,
+  modelValue: undefined,
+  siblingCount: undefined,
+  size: 'md',
   pageSize: 10,
   pagerCount: 7,
   layout: 'prev, pager, next',
@@ -211,10 +215,8 @@ const siblingPages = computed<PageToken[]>(() => {
   return tokens;
 });
 
-const compactPager = ref(false);
-onMounted(() => {
-  compactPager.value = window.matchMedia('(pointer: coarse) and (width < 640px)').matches;
-});
+const inputMode = useInputMode();
+const compactPager = computed(() => inputMode.value.coarsePointer);
 
 const collapsedPages = computed<PageToken[]>(() => {
   const count = totalPages.value;
@@ -447,14 +449,11 @@ const commitJump = (): void => {
   cursor: pointer;
 }
 
-.u-pagination__button:hover:not(:disabled, .is-active) {
-  border-color: var(--uilo-color-border-strong);
-  color: var(--uilo-color-text-primary);
-}
-
-.u-pagination__button:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-pixel-offset);
+@media (hover: hover) and (pointer: fine) {
+  .u-pagination__button:hover:not(:disabled, .is-active) {
+    border-color: var(--uilo-color-border-strong);
+    color: var(--uilo-color-text-primary);
+  }
 }
 
 .u-pagination__button.is-active {
@@ -489,7 +488,7 @@ const commitJump = (): void => {
 }
 
 .u-pagination__sizes {
-  height: var(--uilo-control-height-md);
+  height: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
   padding: 0 var(--uilo-space-2);
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
@@ -515,21 +514,20 @@ const commitJump = (): void => {
 
 .u-pagination__jump-input {
   width: calc(var(--uilo-space-6) * 2 + var(--uilo-space-2));
-  height: var(--uilo-control-height-md);
+  height: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
   padding: 0 var(--uilo-space-2);
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
   font: inherit;
+  font-size: var(--uilo-font-size-input-md);
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
 
 .u-pagination__jump-input:focus-visible {
-  border-color: var(--uilo-color-action-primary);
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-pixel-offset);
+  border-color: var(--uilo-color-border-strong);
 }
 
 .u-pagination--sm {
