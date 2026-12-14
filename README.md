@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-pagination/blob/main/REA
 
 Page navigation with layout composition, total count, page size selector, pager count, jump-to-page, plain/text/filled/outlined variants, circular buttons, simple mode and hide-on-single-page.
 
-- Category：Navigation
-- Since：0.1.0
-- Repository：[UiloOrg/kit-pagination](https://github.com/UiloOrg/kit-pagination)
-- Documentation：[uilo.dev/components/pagination](https://uilo.dev/components/pagination)
+- Category: Navigation
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-pagination](https://github.com/UiloOrg/kit-pagination)
+- Documentation: [uiloorg.github.io/kit/components/pagination](https://uiloorg.github.io/kit/components/pagination)
 
 ## Install
 

@@ -16,7 +16,7 @@
 - 分类：导航
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-pagination](https://github.com/UiloOrg/kit-pagination)
-- 文档：[uilo.dev/zh-CN/components/pagination](https://uilo.dev/zh-CN/components/pagination)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/pagination](https://uiloorg.github.io/kit/zh-CN/components/pagination)
 
 ## 安装
 
