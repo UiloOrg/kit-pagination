@@ -85,27 +85,5 @@
   },
   "publishConfig": {
     "access": "restricted"
-  },
-  "uilo": {
-    "examplesOrder": [
-      "BasicDemo",
-      "PagerCountDemo",
-      "VariantDemo",
-      "ShapeDemo",
-      "SmallDemo",
-      "SimpleDemo",
-      "JumperDemo",
-      "AlignDemo",
-      "FeaturesDemo",
-      "SinglePageDemo"
-    ],
-    "name": "UPagination",
-    "since": "0.1.0",
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
