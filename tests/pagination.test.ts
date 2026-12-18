@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { describe, expect, it } from 'vitest';
 
-import UPagination from '../src/UPagination.vue';
+import { UPagination } from '../src';
 
 const pageButtons = (wrapper: ReturnType<typeof mount>) =>
   wrapper.findAll('.u-pagination__button:not(.u-pagination__arrow)');
@@ -105,6 +105,49 @@ describe('UPagination', () => {
     await input.setValue('999');
     await input.trigger('blur');
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([20]);
+  });
+
+  it('跳页输入支持 Enter 提交，非数字输入恢复当前页', async () => {
+    const wrapper = mount(UPagination, {
+      props: { total: 200, pageSize: 10, modelValue: 3, layout: 'jumper' },
+    });
+    const input = wrapper.find('.u-pagination__jump-input');
+    await input.setValue('6');
+    await input.trigger('keydown', { key: 'Enter' });
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([6]);
+
+    await input.setValue('');
+    await input.trigger('blur');
+    expect(wrapper.emitted('change')).toHaveLength(1);
+    expect((input.element as HTMLInputElement).value).toBe('3');
+  });
+
+  it('支持 layout 插槽与右对齐占位', async () => {
+    const wrapper = mount(UPagination, {
+      props: {
+        total: 30,
+        pageSize: 10,
+        modelValue: 2,
+        layout: 'slot, ->, prev, next',
+      },
+      slots: {
+        default: () => h('span', { 'data-test': 'pagination-slot' }, '自定义内容'),
+      },
+    });
+    expect(wrapper.find('.u-pagination__slot [data-test="pagination-slot"]').text()).toBe(
+      '自定义内容',
+    );
+    expect(wrapper.find('.u-pagination__spacer').exists()).toBe(true);
+    await wrapper.find('[aria-label="下一页"]').trigger('click');
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([3]);
+  });
+
+  it('忽略未识别的 layout 项', () => {
+    const wrapper = mount(UPagination, {
+      props: { total: 30, pageSize: 10, modelValue: 2, layout: 'unknown, prev, next' },
+    });
+    expect(wrapper.findAll('.u-pagination__arrow')).toHaveLength(2);
+    expect(wrapper.find('[aria-label="上一页"]').exists()).toBe(true);
   });
 
   it('显示总数并可切换每页条数', async () => {
