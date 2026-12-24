@@ -12,7 +12,6 @@
 页码导航，支持总数、每页条数、受控页码、省略号、禁用态，支持 layout 组合（总数、每页条数、跳转、右对齐）、页码数量、尺寸、单页隐藏、朴素/纯数字/实底/描边风格、圆形按钮与简洁模式。
 
 - 分类：导航
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-pagination](https://github.com/UiloOrg/kit-pagination)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/pagination](https://uiloorg.github.io/kit/zh-CN/components/pagination)
 
