@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-pagination",
   "version": "1.0.0",
-  "description": "Uilo base-vue UPagination 组件",
+  "description": "UPagination component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
