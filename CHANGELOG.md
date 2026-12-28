@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-pagination/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-pagination/compare/0f67931d96a2f054ae5e2c800c9dd1d0706e3de2...v1.0.0) (2026-12-25)
 
 ### Features
 
@@ -10,7 +12,9 @@
 * **navigation:** 分页新增纯数字变体 ([f11190a](https://github.com/UiloOrg/kit-pagination/commit/f11190a7df1544b5c9d30e27fa7cb56564cb1a98))
 * **navigation:** 完善 pagination 组件实现、示例与文档 ([c2877d1](https://github.com/UiloOrg/kit-pagination/commit/c2877d13786418c9bafd67590be05a9d56552eb5))
 * **pagination:** support overall alignment and English examples ([e2a8350](https://github.com/UiloOrg/kit-pagination/commit/e2a835068d180357931ddc9e25903b96ddd106fd))
+* 接入 conventional-changelog 双语更新日志 ([a9d12d3](https://github.com/UiloOrg/kit-pagination/commit/a9d12d3ac78bf2e48acdc7b10042fc9705af7d49))
 * 独立 pagination 组件仓 ([0f67931](https://github.com/UiloOrg/kit-pagination/commit/0f67931d96a2f054ae5e2c800c9dd1d0706e3de2))
+* 适配响应式单位、移动端交互与品牌资源 ([0f4ba98](https://github.com/UiloOrg/kit-pagination/commit/0f4ba98b65b5fadd7759faf3d2845a2857a924f5))
 
 ### Bug Fixes
 
